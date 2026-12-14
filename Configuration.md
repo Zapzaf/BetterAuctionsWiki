@@ -1,0 +1,149 @@
+# Configuration
+
+All settings live in `plugins/BetterAuctions/config.yml`. Settings are checked on start and on `/ah reload`. If
+anything is invalid, nothing is applied and every error is listed in the console.
+
+Durations use `s`, `m`, `h`, `d` and `w`, for example `30s`, `5m`, `24h`, `7d` or `1d12h`. Changes to
+`database` need a restart. Everything else applies with `/ah reload`.
+
+## language
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `language` | `en_US` | Which file from `lang/` to use. See [Languages](Languages.md). |
+
+## database
+
+See [Storage](Storage.md) for choosing between SQLite and MySQL.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `type` | `SQLITE` | `SQLITE` or `MYSQL` |
+| `file` | `database.db` | SQLite only: the database file, relative to the plugin folder or an absolute path |
+| `host`, `port` | `localhost`, `3306` | MySQL server |
+| `database` | `betterauction` | MySQL database name |
+| `username`, `password` | `root`, empty | MySQL login |
+| `table-prefix` | `ba_` | Prefix for every table name (SQLite and MySQL) |
+| `pool.maximum-pool-size` | `10` | MySQL connections at most |
+| `pool.minimum-idle` | `2` | MySQL connections kept open |
+| `pool.connection-timeout-ms` | `10000` | How long to wait for a connection |
+| `properties` | see below | Extra JDBC properties for MySQL |
+
+The default `properties` are `useSSL: 'false'`, `allowPublicKeyRetrieval: 'true'` and `serverTimezone: UTC`. MySQL 8
+needs `allowPublicKeyRetrieval` when SSL is off. Alternatively, turn SSL on with `sslMode: REQUIRED`.
+
+## auction
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `default-duration` | `24h` | Used when `/ah sell` has no duration |
+| `minimum-duration` | `5m` | Shortest listing allowed |
+| `maximum-duration` | `7d` | Longest listing allowed |
+| `minimum-price` | `1` | Lowest starting or Buy Now price |
+| `maximum-price` | `1000000000` | Highest starting or Buy Now price |
+
+## anti-sniping
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `enabled` | `true` | Extend auctions that receive a late bid |
+| `trigger-window` | `30s` | A bid this close to the end extends the auction |
+| `extension-duration` | `30s` | How much time each extension adds |
+| `maximum-extensions` | `10` | Extensions per auction at most |
+
+## bidding
+
+Every bid is a maximum (proxy) bid. See [How It Works](How-It-Works.md#bidding).
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `increment.mode` | `FIXED` | How much each new bid must beat the current price by: `FIXED`, `PERCENTAGE` or `BRACKETS` |
+| `increment.fixed` | `10` | `FIXED` mode: the increment |
+| `increment.percentage` | `5` | `PERCENTAGE` mode: percent of the current price |
+| `increment.percentage-minimum` | `1` | `PERCENTAGE` mode: the increment is never lower than this |
+| `increment.brackets` | see below | `BRACKETS` mode: `from price: increment` |
+
+The default brackets mean: below 100, bids go up by 1; from 100, by 10; from 1,000, by 50; from 10,000, by 250; and
+from 100,000, by 1,000. The first bracket must start at `'0'`.
+
+```yaml
+brackets:
+  '0': 1
+  '100': 10
+  '1000': 50
+  '10000': 250
+  '100000': 1000
+```
+
+## buy-now
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `price-rule` | `AT_LEAST_NEXT_BID` | `AT_LEAST_NEXT_BID`: if bidding passes the Buy Now price, Buy Now costs the minimum next bid instead, so it never undercuts the high bidder. `FIXED`: Buy Now always costs the listed price. |
+
+## tax
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `percentage` | `5` | Percent of the sale price taken as tax. The seller receives the rest. |
+| `destination` | `NONE` | `NONE` removes the tax from the economy. Or give an account name or UUID that receives it. |
+
+## cancellation
+
+Sellers pay a fee to cancel their own listing.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `fee-base` | `1000` | The fee is `fee-base` × `fee-percentage` / 100, so 100 by default. It doesn't depend on the item's price. |
+| `fee-percentage` | `10` | See above |
+| `exempt-when-no-bids` | `false` | `true`: cancelling a listing with no bids is free |
+| `insufficient-funds` | `REJECT` | When the seller can't pay: `REJECT` refuses the cancellation, `WAIVE` cancels for free |
+| `fee-destination` | `NONE` | `NONE` removes the fee from the economy, or an account name or UUID that receives it |
+| `cooldown` | `0s` | Time between two cancellations by the same seller (`0s` = off) |
+
+## listing-fee
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `enabled` | `false` | Charge a fee for every new listing |
+| `amount` | `0` | The listing fee |
+
+## limits
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `default-listings` | `3` | Active listings for players without a [limit permission](Permissions.md#listing-limits) |
+| `named-listing-limits` | `vip: 8`, `mvp: 12` | Names for `betterauctions.limit.<name>` and the number each one allows |
+| `max-active-bids` | `0` | Auctions a player can lead at once (`0` = unlimited) |
+| `listing-cooldown` | `10s` | Time between two new listings by the same player |
+| `max-unclaimed-mailbox-entries` | `0` | Refuse new listings while the seller has this many unclaimed mailbox entries (`0` = no limit) |
+
+## items
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `mode` | `BLACKLIST` | `BLACKLIST`: the listed materials can't be sold. `ALLOWLIST`: only they can be sold. |
+| `materials` | admin and debug blocks | Material names, for example `BEDROCK` or `COMMAND_BLOCK`. Also editable with `/ah blacklist`. |
+| `name-contains` | empty | Parts of item names to match as well (case doesn't matter) |
+| `require-exact-round-trip` | `true` | Refuse any item that doesn't come back identical after being stored. Keep this on. |
+
+## notifications
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `watch-ending-window` | `5m` | Watchers are told when a watched auction is this close to ending |
+| `sound` | `minecraft:entity.experience_orb.pickup` | Sound played with notifications (empty = none) |
+| `action-bar` | `true` | Also show notifications on the action bar |
+
+## processing
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `expiry-check-interval` | `5s` | How often ended auctions are settled |
+| `expiry-batch-size` | `50` | Auctions settled per check |
+
+## gui
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `chat-prompt-timeout` | `60s` | How long players have to answer a chat prompt, such as typing a bid amount |
