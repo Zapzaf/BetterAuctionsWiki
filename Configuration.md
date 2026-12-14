@@ -6,6 +6,9 @@ anything is invalid, nothing is applied and every error is listed in the console
 Durations use `s`, `m`, `h`, `d` and `w`, for example `30s`, `5m`, `24h`, `7d` or `1d12h`. Changes to
 `database` need a restart. Everything else applies with `/ah reload`.
 
+To reset a file, delete it and run `/ah reload`: missing files are recreated with their defaults. See
+[Troubleshooting](Troubleshooting.md#resetting-files-to-defaults).
+
 ## language
 
 | Setting | Default | Meaning |

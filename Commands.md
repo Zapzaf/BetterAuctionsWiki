@@ -40,7 +40,7 @@ Durations use `s`, `m`, `h`, `d` and `w`, for example `30m`, `24h` or `1d12h`. L
 | `/ah recover payout <tx-id> paid\|reset` | Resolve an interrupted tax or fee payout | `betterauctions.admin` |
 | `/ah blacklist add\|remove\|list [material]` | Edit the item blacklist or allowlist | `betterauctions.blacklist` |
 | `/ah tax` | Collected tax and fee totals | `betterauctions.tax` |
-| `/ah reload` | Reload `config.yml`, the language file and `gui/*.yml` | `betterauctions.reload` |
+| `/ah reload` | Reload `config.yml`, the language file and `gui/*.yml`. Recreates missing files with defaults. | `betterauctions.reload` |
 
 With `betterauctions.cancel`, `/ah cancel` always force-cancels, even for your own listings. See
 [Troubleshooting](Troubleshooting.md#after-a-crash) before using `/ah recover`.

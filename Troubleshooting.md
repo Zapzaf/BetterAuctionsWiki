@@ -51,3 +51,19 @@ Auctions marked "Needs recovery" can be cancelled with `/ah cancel <id>`. This r
 
 `tax.destination` and `cancellation.fee-destination` must be a UUID, or the name of an account your economy already
 knows. Payouts to an unknown account stay pending and are logged; they're never marked as paid.
+
+## Resetting files to defaults
+
+Delete any file, or the whole `plugins/BetterAuctions/` folder, and run `/ah reload`. Every missing file is
+recreated with its default content (`config.yml`, `lang/*.yml`, `gui/*.yml` and the `journal/` folders) and then
+loaded. The reload lists which files were recreated. Files that still exist are never overwritten.
+
+- **Data is kept.** Deleting the folder doesn't delete auctions, bids or mailbox entries while the server runs. On
+  MySQL they're in the database. If the SQLite file `database.db` is deleted while the server runs (possible on
+  Linux), `/ah reload` saves a complete copy of the open database back to `database.db` and turns BetterAuctions
+  off. Restart the server and everything is there. If that copy can't be written, the console says so: don't
+  restart, restore `database.db` from a backup first.
+- **MySQL servers:** a recreated `config.yml` has the default storage, SQLite. The server keeps using MySQL until
+  the next restart. Put your MySQL settings back before restarting, or it starts with an empty SQLite database.
+  Your MySQL data stays safe.
+
