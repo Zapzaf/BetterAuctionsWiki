@@ -7,7 +7,8 @@ Check the console. BetterAuctions says why:
 | Message | Fix |
 |---|---|
 | `Configuration error: ...` | Fix the listed settings in `config.yml`, `lang/` or `gui/`, then restart. |
-| `No Vault economy provider found` | Install Vault and an economy plugin that supports it. |
+| `No Vault economy provider found` | Install Vault and an economy plugin that supports it, or set `economy.type: EXP` to use vanilla experience. |
+| `economy.type is EXP, but this database was used with VAULT ...` (or the reverse) | The currency was switched while auctions, bids or money are still open. See [Switching currency](#switching-currency). |
 | `The old BetterAuction jar is also installed` | Remove `BetterAuction-x.y.z.jar` from `plugins/` and restart. See [Upgrading](Upgrading.md). |
 | `Could not move plugins/BetterAuction ...` | Stop the server and rename `plugins/BetterAuction` to `plugins/BetterAuctions` by hand. |
 | MySQL connection errors | Check the `database` settings. MySQL 8 without SSL needs `allowPublicKeyRetrieval: 'true'`. See [Storage](Storage.md). |
@@ -23,12 +24,14 @@ copy the missing key from `lang/en_US.yml`. If you see `gui.confirm.yes`, update
 - They may have reached their listing limit, the listing cooldown or `max-active-bids`.
 - The item may be on the blacklist (`/ah blacklist list`), or it may not come back identical after being stored.
   Some custom items can't be sold for that reason; this protects them from being changed.
-- Bids, Buy Now and money claims need the economy plugin. If Vault's economy is unavailable, they're refused and
+- With Vault, bids, Buy Now and money claims need the economy plugin. If Vault's economy is unavailable, they're refused and
   nothing changes.
+- With `economy.type: EXP`, prices and bids must be whole numbers of experience points, and the player needs that
+  many points (not levels).
 
 ## Nothing happens when I change config.yml
 
-Run `/ah reload`. Changes to `database` need a full restart.
+Run `/ah reload`. Changes to `database` and `economy.type` need a full restart.
 
 ## After a crash
 
@@ -50,7 +53,8 @@ Auctions marked "Needs recovery" can be cancelled with `/ah cancel <id>`. This r
 ## Tax or fees aren't arriving
 
 `tax.destination` and `cancellation.fee-destination` must be a UUID, or the name of an account your economy already
-knows. Payouts to an unknown account stay pending and are logged; they're never marked as paid.
+knows. Payouts to an unknown account stay pending and are logged; they're never marked as paid. With
+`economy.type: EXP`, a payout to a player waits until that player is online.
 
 ## Resetting files to defaults
 
@@ -67,3 +71,19 @@ loaded. The reload lists which files were recreated. Files that still exist are 
   the next restart. Put your MySQL settings back before restarting, or it starts with an empty SQLite database.
   Your MySQL data stays safe.
 
+
+## Switching currency
+
+If you change `economy.type` (between `VAULT` and `EXP`), BetterAuctions checks the database on the next start. The
+database remembers which currency it was used with. If there are still open auctions, held bids, unclaimed money in
+mailboxes, unpaid tax or fee payouts, or recovery journal entries, it refuses to start and the console lists how
+many of each. Otherwise their amounts would change currency one to one: 1,000 coins would become 1,000 XP.
+
+To switch:
+
+1. Set `economy.type` back to the old value and start the server.
+2. Let open auctions end or cancel them, and have players claim their money from `/ah mailbox`.
+3. Stop the server, change `economy.type`, and start again.
+
+Finished history (sold auctions, claimed money) doesn't block a switch. Old amounts in it are shown in the new
+currency.

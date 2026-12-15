@@ -3,14 +3,16 @@
 ## Requirements
 
 - Paper or Purpur 26.x, running on Java 25. Folia is not supported.
-- [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin that hooks into it.
+- [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin that hooks into it, unless you use
+  players' vanilla experience as the currency (`economy.type: EXP`, see [Configuration](Configuration.md#economy)).
 - Optional: MySQL 8 or MariaDB, only if you want MySQL storage (see [Storage](Storage.md)).
 - Optional: PlaceholderAPI, for [placeholders](PlaceholderAPI.md).
 - Optional: LuckPerms, or any permission plugin, for [listing limits](Permissions.md#listing-limits).
 
 ## First start
 
-1. Put `BetterAuctions-x.y.z.jar` in your `plugins/` folder, next to Vault and your economy plugin.
+1. Put `BetterAuctions-x.y.z.jar` in your `plugins/` folder, next to Vault and your economy plugin (not needed
+   with EXP).
 2. Start the server. BetterAuctions creates `plugins/BetterAuctions/` with:
    - `config.yml`: all settings (see [Configuration](Configuration.md))
    - `lang/`: the 11 bundled language files (see [Languages](Languages.md))

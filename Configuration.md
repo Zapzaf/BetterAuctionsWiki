@@ -4,7 +4,7 @@ All settings live in `plugins/BetterAuctions/config.yml`. Settings are checked o
 anything is invalid, nothing is applied and every error is listed in the console.
 
 Durations use `s`, `m`, `h`, `d` and `w`, for example `30s`, `5m`, `24h`, `7d` or `1d12h`. Changes to
-`database` need a restart. Everything else applies with `/ah reload`.
+`database` and `economy.type` need a restart. Everything else applies with `/ah reload`.
 
 To reset a file, delete it and run `/ah reload`: missing files are recreated with their defaults. See
 [Troubleshooting](Troubleshooting.md#resetting-files-to-defaults).
@@ -14,6 +14,29 @@ To reset a file, delete it and run `/ah reload`: missing files are recreated wit
 | Setting | Default | Meaning |
 |---|---|---|
 | `language` | `en_US` | Which file from `lang/` to use. See [Languages](Languages.md). |
+
+## economy
+
+What players pay with. Changing `type` needs a restart; `exp-format` applies with `/ah reload`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `type` | `VAULT` | `VAULT`: your economy plugin through Vault. `EXP`: players' own vanilla experience, counted in points. Vault isn't needed for `EXP`. |
+| `exp-format` | `{amount} XP` | `EXP` only: how amounts are shown. `{amount}` is the points, `{levels}` the level those points make from level 0. |
+
+With `EXP`:
+
+- Amounts are experience **points**, not levels. A level costs more points the higher you are, so points keep
+  prices fair. For example, 1,395 points take a player from level 0 to level 30.
+- Every amount must be a whole number: typed prices and bids with decimals are refused, and every amount in
+  `config.yml` must be whole. `auction.maximum-price` can be at most 2,147,483,647.
+- Tax rounds down (the seller keeps the remainder), percentage bid steps round up, and cancellation fees round to
+  the nearest point.
+- Experience can only be given to online players. Sale proceeds and refunds wait in the mailbox as always. Tax or
+  fees sent to a player (`tax.destination`, `cancellation.fee-destination`) are paid when that player is next online.
+
+Switching between `VAULT` and `EXP` on a server that already has open auctions, bids or unclaimed money is refused
+at startup. See [Switching currency](Troubleshooting.md#switching-currency).
 
 ## database
 

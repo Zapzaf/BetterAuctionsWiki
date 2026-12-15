@@ -25,7 +25,8 @@ Messages use [MiniMessage](https://docs.advntr.dev/minimessage/format.html) form
 `<gold>`, `<white>` or `<bold>`. Placeholders are written as `{name}`, for example `{item}` or `{amount}`. Keep the
 placeholders a message already has; they are filled in by the plugin.
 
-Money is formatted by your economy plugin, so you don't need to add a currency symbol.
+Money is formatted by your economy plugin, so you don't need to add a currency symbol. With `economy.type: EXP`,
+`economy.exp-format` in `config.yml` sets how amounts look (default `{amount} XP`).
 
 If a key is missing from your file, the bundled text for that language is used, then English. A broken message is
 reported on `/ah reload`, and the previous language stays active until you fix it.
