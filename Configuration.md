@@ -173,3 +173,9 @@ Sellers pay a fee to cancel their own listing.
 | Setting | Default | Meaning |
 |---|---|---|
 | `chat-prompt-timeout` | `60s` | How long players have to answer a chat prompt, such as typing a bid amount |
+
+## update-checker
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `update-checker` | `true` | Checks SpigotMC for a newer BetterAuctions version on startup and every 6 hours. When one is out, the console says so once, and players with `betterauctions.update` (operators by default) get a message with a download link when they join. Only the plugin's public SpigotMC id is sent. Set `false` to never check. |

@@ -31,6 +31,7 @@ Granted to operators by default.
 | `betterauctions.admin` | `/ah admin`, freezing and unfreezing listings, `/ah recover` |
 | `betterauctions.cancel` | Force-cancel any listing with no fee. In the menu this also needs `betterauctions.admin`. |
 | `betterauctions.reload` | `/ah reload` |
+| `betterauctions.update` | Get a chat message on join when a newer BetterAuctions version is available |
 | `betterauctions.blacklist` | `/ah blacklist` |
 | `betterauctions.inspect` | `/ah inspect` |
 | `betterauctions.tax` | `/ah tax` |
