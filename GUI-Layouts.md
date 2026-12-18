@@ -13,6 +13,7 @@ active.
 | `detail.yml` | One listing (`/ah view <id>`) with bid, Buy Now, watch and cancel buttons |
 | `confirm.yml` | The confirmation for Buy Now and cancelling |
 | `mailbox.yml` | The Auction Mailbox (`/ah mailbox`) |
+| `preview.yml` | The contents viewer: opens when a player clicks a shulker box, barrel or other filled container in the detail view |
 
 ## What you can change
 
@@ -67,3 +68,13 @@ decorations:
 - Buttons only appear when they apply: for example, the bid button only shows on auctions you can bid on, and
   admin buttons only for staff.
 - Menus never let players take or move items, whatever the layout.
+
+## Contents viewer (`preview.yml`)
+
+When a listing is a shulker box, barrel, chest, hopper, dispenser or dropper with items inside, its detail view
+shows **Click to view contents**. Clicking opens a read-only menu: the container's slots on top, in the same
+places as in the container, and one row of buttons under them. A container inside a container (a shulker in a
+chest) opens the same way, and **Back** steps out one level. Nothing can be taken out.
+
+`preview.yml` only lays out that bottom row, so it always has `rows: 1` and its slots are `0`-`8`, left to right.
+Set `enabled: false` to turn the viewer off; the "Click to view contents" line disappears with it.
