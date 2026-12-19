@@ -5,7 +5,7 @@
 - Paper or Purpur 26.x, running on Java 25. Folia is not supported.
 - [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin that hooks into it, unless you use
   players' vanilla experience as the currency (`economy.type: EXP`, see [Configuration](Configuration.md#economy)).
-- Optional: MySQL 8 or MariaDB, only if you want MySQL storage (see [Storage](Storage.md)).
+- Optional: MySQL 8 or MariaDB, only if you want server storage (`MYSQL` or `MARIADB`) (see [Storage](Storage.md)).
 - Optional: PlaceholderAPI, for [placeholders](PlaceholderAPI.md).
 - Optional: LuckPerms, or any permission plugin, for [listing limits](Permissions.md#listing-limits).
 
@@ -20,7 +20,7 @@
    - `database.db`: the SQLite database
 3. Open the auction house in game with `/ah`.
 
-On first start, Paper downloads two libraries BetterAuctions needs (HikariCP and the MySQL driver), so the server
+On first start, Paper downloads three libraries BetterAuctions needs (HikariCP and the MySQL and MariaDB drivers), so the server
 needs internet access once. The SQLite driver comes with Paper.
 
 If the configuration has an error, BetterAuctions doesn't start and lists every problem in the console. Fix them

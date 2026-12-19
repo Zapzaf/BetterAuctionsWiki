@@ -5,7 +5,8 @@ Choose the storage with `database.type` in `config.yml`. A change takes effect a
 | Type | When to use | Setup |
 |---|---|---|
 | `SQLITE` (default) | One server | None. Data goes to `plugins/BetterAuctions/database.db`. |
-| `MYSQL` | Several servers sharing one auction house, or a very busy server | MySQL 8 or MariaDB. Fill in `host`, `port`, `database`, `username` and `password`. |
+| `MYSQL` | Several servers sharing one auction house, or a very busy server | MySQL 8 or newer. Fill in `host`, `port`, `database`, `username` and `password`. |
+| `MARIADB` | The same, on a MariaDB server | Same settings as `MYSQL`, through MariaDB's own driver. |
 
 ## Both are equally safe
 
@@ -28,7 +29,13 @@ it again. There is no built-in converter.
   server runs, use `sqlite3 database.db ".backup copy.db"` instead of copying the file.
 - **MySQL:** use your usual MySQL backups, for example `mysqldump`.
 
-## MySQL notes
+## MySQL and MariaDB notes
+
+- `MYSQL` and `MARIADB` use the same tables. A MariaDB server set up as `MYSQL` (before 1.7.0 that was the only way)
+  can switch to `MARIADB` and keeps all its data; only the driver changes.
+- `MARIADB` ignores the MySQL-only `properties` (`serverTimezone`, `characterEncoding`, `useUnicode`). `useSSL`
+  works on both; with `MARIADB` you can also use `sslMode: verify-full`. Note: MariaDB's driver does not accept
+  `sslMode: PREFERRED`.
 
 - MySQL 8 with `useSSL: 'false'` needs `allowPublicKeyRetrieval: 'true'`, which is in the default config. Or turn
   SSL on with `sslMode: REQUIRED`.

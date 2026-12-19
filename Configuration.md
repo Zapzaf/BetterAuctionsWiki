@@ -44,7 +44,7 @@ See [Storage](Storage.md) for choosing between SQLite and MySQL.
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `type` | `SQLITE` | `SQLITE` or `MYSQL` |
+| `type` | `SQLITE` | `SQLITE`, `MYSQL` or `MARIADB` (see [Storage](Storage.md)) |
 | `file` | `database.db` | SQLite only: the database file, relative to the plugin folder or an absolute path |
 | `host`, `port` | `localhost`, `3306` | MySQL server |
 | `database` | `betterauction` | MySQL database name |
