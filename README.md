@@ -1,6 +1,6 @@
 # BetterAuctions Wiki
 
-BetterAuctions is an auction house plugin for Paper and Purpur. Players can sell items in timed auctions, at a fixed
+BetterAuctions is an auction house plugin for Paper, Purpur and Folia. Players can sell items in timed auctions, at a fixed
 Buy Now price, or both at once. Every bid is a maximum (proxy) bid, items are held safely until the sale ends, and
 everything players win or earn waits for them in the Auction Mailbox.
 

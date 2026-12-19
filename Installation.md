@@ -2,7 +2,8 @@
 
 ## Requirements
 
-- Paper or Purpur 26.x, running on Java 25. Folia is not supported.
+- Paper, Purpur or Folia 26.x, running on Java 25. On Folia, use `economy.type: EXP`, or VaultUnlocked (a Folia-ready
+  drop-in for Vault) with a Folia-ready economy plugin: Vault itself does not load on Folia.
 - [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin that hooks into it, unless you use
   players' vanilla experience as the currency (`economy.type: EXP`, see [Configuration](Configuration.md#economy)).
 - Optional: MySQL 8 or MariaDB, only if you want server storage (`MYSQL` or `MARIADB`) (see [Storage](Storage.md)).
