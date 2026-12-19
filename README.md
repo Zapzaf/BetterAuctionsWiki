@@ -7,7 +7,7 @@ everything players win or earn waits for them in the Auction Mailbox.
 - Timed auctions, Buy Now listings, and auction + Buy Now combined
 - Proxy bidding with anti-sniping extensions
 - Items held in escrow, and an Auction Mailbox for claiming items and money
-- SQLite storage out of the box, or MySQL/MariaDB for several servers
+- SQLite storage out of the box, or MySQL, MariaDB or PostgreSQL for several servers
 - Its own menus, with every layout editable in `gui/*.yml`
 - 11 bundled languages, plus your own
 - LuckPerms-friendly listing limits and PlaceholderAPI placeholders

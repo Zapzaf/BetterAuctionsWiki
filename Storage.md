@@ -7,6 +7,7 @@ Choose the storage with `database.type` in `config.yml`. A change takes effect a
 | `SQLITE` (default) | One server | None. Data goes to `plugins/BetterAuctions/database.db`. |
 | `MYSQL` | Several servers sharing one auction house, or a very busy server | MySQL 8 or newer. Fill in `host`, `port`, `database`, `username` and `password`. |
 | `MARIADB` | The same, on a MariaDB server | Same settings as `MYSQL`, through MariaDB's own driver. |
+| `POSTGRESQL` | The same, on a PostgreSQL 15+ server | Same settings as `MYSQL`; `port: 3306` (the default) means 5432. |
 
 ## Both are equally safe
 
@@ -42,3 +43,16 @@ it again. There is no built-in converter.
 - If binary logging is on, `binlog_format` must be `ROW` (the MySQL 8 default) or `MIXED` (the MariaDB default).
   With `STATEMENT`, every write fails.
 - Several servers can start at once against the same database.
+
+## PostgreSQL notes
+
+- Set `type: POSTGRESQL` and fill in `host`, `database`, `username` and `password`. Leaving `port: 3306` (the default
+  file's value) connects to PostgreSQL's port 5432; any other port is used as written.
+- The MySQL options under `properties` (`useSSL`, `allowPublicKeyRetrieval`, `serverTimezone`, ...) are left out.
+  If they asked for encryption (`useSSL: 'true'` or `sslMode: REQUIRED`/`VERIFY_CA`/`VERIFY_IDENTITY`), the matching
+  `sslmode` is used. Add PostgreSQL options directly, for example `sslmode: verify-full`.
+- Database updates on start are all-or-nothing on PostgreSQL, and servers sharing one database take turns applying
+  them.
+- Backups: use `pg_dump` as usual.
+- Searching ignores upper/lower case on every database, but on PostgreSQL accents count: `epee` does not find
+  `épée`, which MySQL and MariaDB would match.
