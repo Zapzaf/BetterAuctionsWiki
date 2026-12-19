@@ -39,6 +39,7 @@ Durations use `s`, `m`, `h`, `d` and `w`, for example `30m`, `24h` or `1d12h`. L
 | `/ah recover claim <entry-id> delivered\|reset` | Resolve a stuck mailbox claim | `betterauctions.admin` |
 | `/ah recover payout <tx-id> paid\|reset` | Resolve an interrupted tax or fee payout | `betterauctions.admin` |
 | `/ah blacklist add\|remove\|list [material]` | Edit the item blacklist or allowlist | `betterauctions.blacklist` |
+| `/ah webhook test` | Send a sample card to the Discord feed and show Discord's answer | `betterauctions.reload` |
 | `/ah tax` | Collected tax and fee totals | `betterauctions.tax` |
 | `/ah reload` | Reload `config.yml`, the language file and `gui/*.yml`. Recreates missing files with defaults. | `betterauctions.reload` |
 

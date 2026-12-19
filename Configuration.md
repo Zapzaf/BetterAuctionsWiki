@@ -179,3 +179,30 @@ Sellers pay a fee to cancel their own listing.
 | Setting | Default | Meaning |
 |---|---|---|
 | `update-checker` | `true` | Checks SpigotMC for a newer BetterAuctions version on startup and every 6 hours. When one is out, the console says so once, and players with `betterauctions.update` (operators by default) get a message with a download link when they join. Only the plugin's public SpigotMC id is sent. Set `false` to never check. |
+
+## discord
+
+A public feed of auction events in a Discord channel. Off until you set `webhook-url`. In Discord: channel
+settings > **Integrations** > **Webhooks** > **New Webhook** > **Copy Webhook URL**, paste it here, then `/ah reload`
+and `/ah webhook test`. Keep the URL secret: anyone with it can post in the channel.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `webhook-url` | `''` | The channel's webhook URL. Empty = the feed is off. |
+| `image-url` | `''` | Optional thumbnail picture; `{material}` becomes the item's material in lower case (e.g. `diamond_sword`). Needs an image site of your choice. |
+| `events.<event>.enabled` | see below | Post this event or not. |
+| `events.<event>.url` | `''` | Post this event to another channel instead. Empty = `webhook-url`. |
+| `events.<event>.color` | per event | The card's color, like `'#2ECC71'`. |
+| `events.ending-soon.window` | `5m` | How long before the end the "ending soon" card is posted (once per auction). |
+
+Events: `listed`, `sold` and `expired` (ended without a sale) are on by default. `bid` (only bids that take the
+lead), `ending-soon` and `withdrawn` (cancelled by the seller or an admin; never says who or why) are off.
+
+The card text is in `lang/<language>.yml` under `discord:`, as plain text with Discord markdown (`**bold**`), not
+MiniMessage. Placeholders: `{id} {item} {seller} {player} {price} {buynow} {time}`. Item names and player names are
+escaped, and no card can ping anyone.
+
+Cards are sent in the background, one at a time, and the server never waits on Discord. If Discord asks to slow
+down, BetterAuctions waits; if it stays unreachable, a card is dropped after 3 tries with one console warning. The
+webhook URL never appears in logs. Events are only posted after they are saved, and with several servers sharing
+one MySQL database each event is posted once.
