@@ -32,7 +32,7 @@ it again. There is no built-in converter.
 
 ## MySQL and MariaDB notes
 
-- `MYSQL` and `MARIADB` use the same tables. A MariaDB server set up as `MYSQL` (before 1.7.0 that was the only way)
+- `MYSQL` and `MARIADB` use the same tables. A MariaDB server set up as `MYSQL` (before 1.6.0 that was the only way)
   can switch to `MARIADB` and keeps all its data; only the driver changes.
 - `MARIADB` ignores the MySQL-only `properties` (`serverTimezone`, `characterEncoding`, `useUnicode`). `useSSL`
   works on both; with `MARIADB` you can also use `sslMode: verify-full`. Note: MariaDB's driver does not accept
