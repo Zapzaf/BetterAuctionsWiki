@@ -1,3 +1,5 @@
+![BetterAuctions](images/page.png)
+
 # BetterAuctions Wiki
 
 BetterAuctions is an auction house plugin for Paper, Purpur and Folia. Players can sell items in timed auctions, at a fixed
@@ -11,6 +13,12 @@ everything players win or earn waits for them in the Auction Mailbox.
 - Its own menus, with every layout editable in `gui/*.yml`
 - 11 bundled languages, plus your own
 - LuckPerms-friendly listing limits and PlaceholderAPI placeholders
+
+## See inside before you buy
+
+Click a shulker box or barrel in an auction to see everything inside.
+
+![Looking inside a shulker box in an auction](images/shulker-viewer.gif)
 
 ## Pages
 
